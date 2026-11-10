@@ -1,3 +1,28 @@
+/* Polices */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@400;500;600;700&display=swap');
+
+/* Couleurs et identité visuelle */
+:root {
+    --color-green: #4F6B4F;
+    --color-brown: #2E2620;
+    --color-terracotta: #B5532F;
+    --color-cream: #FAF6EF;
+    --color-white: #FFFFFF;
+    --color-yellow: #E0A030;
+    --color-light-green: #E3E8DC;
+
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Lato', sans-serif;
+}
+
+/* Styles généraux */
 body {
-    background-color: skyblue;
+    font-family: var(--font-body);
+    color: var(--color-brown);
+    background-color: var(--color-cream);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-brown);
 }
