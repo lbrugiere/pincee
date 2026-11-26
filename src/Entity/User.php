@@ -6,8 +6,10 @@ use App\Repository\UserRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
@@ -19,6 +21,8 @@ use Symfony\Component\Security\Core\User\UserInterface;
     name: 'UNIQ_IDENTIFIER_USERNAME',
     columns: ['username']
 )]
+#[UniqueEntity(fields: ['email'], message: 'Cette adresse e-mail est déjà utilisée.')]
+#[UniqueEntity(fields: ['username'], message: 'Ce nom d’utilisateur est déjà utilisé.')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
@@ -27,6 +31,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?int $id = null;
 
     #[ORM\Column(length: 180)]
+    #[Assert\NotBlank(message: 'L’adresse e-mail est obligatoire.')]
+    #[Assert\Email(message: 'Veuillez saisir une adresse e-mail valide.')]
+    #[Assert\Length(
+        max: 180,
+        maxMessage: 'L’adresse e-mail ne peut pas dépasser {{ limit }} caractères.'
+    )]
     private ?string $email = null;
 
     /**
@@ -42,6 +52,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $password = null;
 
     #[ORM\Column(length: 50)]
+    #[Assert\NotBlank(message: 'Le nom d’utilisateur est obligatoire.')]
+    #[Assert\Length(
+        min: 2,
+        max: 50,
+        minMessage: 'Le nom d’utilisateur doit contenir au moins {{ limit }} caractères.',
+        maxMessage: 'Le nom d’utilisateur ne peut pas dépasser {{ limit }} caractères.'
+    )]
     private ?string $username = null;
 
     #[ORM\Column]
@@ -49,6 +66,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column]
     private \DateTimeImmutable $createdAt;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $privacyPolicyAcceptedAt = null;
 
     /**
      * @var Collection<int, Recipe>
@@ -189,6 +209,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setCreatedAt(\DateTimeImmutable $createdAt): static
     {
         $this->createdAt = $createdAt;
+
+        return $this;
+    }
+
+    public function getPrivacyPolicyAcceptedAt(): ?\DateTimeImmutable
+    {
+        return $this->privacyPolicyAcceptedAt;
+    }
+
+    public function setPrivacyPolicyAcceptedAt(?\DateTimeImmutable $privacyPolicyAcceptedAt): static
+    {
+        $this->privacyPolicyAcceptedAt = $privacyPolicyAcceptedAt;
 
         return $this;
     }
