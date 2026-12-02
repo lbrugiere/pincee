@@ -1,3 +1,4 @@
+@import "../vendor/tom-select/dist/css/tom-select.default.min.css";
 /* Polices */
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@400;500;600;700&display=swap');
 
@@ -25,4 +26,135 @@ body {
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     color: var(--color-brown);
+}
+
+/* Champs classiques */
+.form-control,
+.form-select {
+    min-height: 42px;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #D8D8D0;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #2E2620;
+    box-shadow: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+/* Focus des champs classiques */
+.form-control:focus,
+.form-select:focus {
+    border-color: #4F6B4F;
+    box-shadow: 0 0 0 3px rgba(79, 107, 79, 0.12);
+}
+
+/* Placeholder */
+.form-control::placeholder {
+    color: #99958E;
+}
+
+/* Tom Select : on conserve son style personnalisé */
+.ts-wrapper {
+    width: 100%;
+}
+
+.ts-wrapper.single .ts-control {
+    min-height: 42px;
+    padding: 0.55rem 2.5rem 0.55rem 0.75rem;
+    border: 1px solid #D8D8D0;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #2E2620;
+    box-shadow: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.ts-wrapper .ts-control input {
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.ts-wrapper .ts-control input::placeholder {
+    color: #99958E;
+}
+
+.ts-wrapper.focus .ts-control {
+    border-color: #4F6B4F;
+    box-shadow: 0 0 0 3px rgba(79, 107, 79, 0.12);
+}
+
+.ts-wrapper.single .ts-control::after {
+    border: 0 !important;
+    width: 8px;
+    height: 8px;
+    right: 16px;
+    top: 45%;
+    transform: rotate(45deg);
+    border-right: 2px solid #4F6B4F !important;
+    border-bottom: 2px solid #4F6B4F !important;
+}
+
+/* Suggestions Tom Select */
+.ts-dropdown {
+    margin-top: 4px;
+    border: 1px solid #D8D8D0;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #2E2620;
+    box-shadow: 0 4px 12px rgba(46, 38, 32, 0.08);
+    overflow: hidden;
+}
+
+.ts-dropdown .option {
+    padding: 10px 12px;
+}
+
+.ts-dropdown .option.active {
+    background: #E3E8DC;
+    color: #2E2620;
+}
+
+.recipe-ingredient-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(120px, 1fr) minmax(150px, 1fr) auto;
+    gap: 1rem;
+    align-items: end;
+    width: 100%;
+}
+
+.recipe-ingredient-row > .ingredient-field,
+.recipe-ingredient-row > .quantity-field,
+.recipe-ingredient-row > .unit-field {
+    min-width: 0;
+    width: 100%;
+}
+
+.recipe-ingredient-row .ts-wrapper,
+.recipe-ingredient-row .form-control {
+    width: 100%;
+}
+
+.ingredient-remove {
+    align-self: end;
+    margin-bottom: 0.25rem;
+}
+
+.ingredient-remove-field {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+}
+
+.ingredient-remove {
+    width: 42px;
+    height: 38px;
+    padding: 0;
+}
+
+@media (max-width: 576px) {
+    .recipe-ingredient-row {
+        grid-template-columns: 1fr;
+    }
 }
