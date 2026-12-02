@@ -3,6 +3,8 @@
 namespace App\Repository;
 
 use App\Entity\Recipe;
+use App\Enum\RecipeVisibility;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -16,28 +18,60 @@ class RecipeRepository extends ServiceEntityRepository
         parent::__construct($registry, Recipe::class);
     }
 
-//    /**
-//     * @return Recipe[] Returns an array of Recipe objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('r')
-//            ->andWhere('r.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('r.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    /**
+     * Récupère les recettes publiques pour les afficher sur la page d'accueil.
+     * @return Recipe[]
+     */
+    public function findPublicRecipes(): array
+    {
+        return $this->createQueryBuilder('r')
+            ->andWhere('r.visibility = :visibility')
+            ->andWhere('r.isHidden = false')
+            ->setParameter('visibility', RecipeVisibility::PUBLIC)
+            ->orderBy('r.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
 
-//    public function findOneBySomeField($value): ?Recipe
-//    {
-//        return $this->createQueryBuilder('r')
-//            ->andWhere('r.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+    /**
+     * Récupère une recette si elle est publique ou appartient à l'utilisateur connecté.
+     * @return Recipe|null
+     */
+    public function findVisibleById(int $id, ?User $user): ?Recipe
+    {
+        $queryBuilder = $this->createQueryBuilder('r')
+            ->andWhere('r.id = :id')
+            ->andWhere('r.isHidden = false')
+            ->setParameter('id', $id);
+
+        if ($user === null) {
+            $queryBuilder
+                ->andWhere('r.visibility = :visibility')
+                ->setParameter('visibility', RecipeVisibility::PUBLIC);
+        } else {
+            $queryBuilder
+                ->andWhere(
+                    'r.visibility = :visibility OR r.author = :user'
+                )
+                ->setParameter('visibility', RecipeVisibility::PUBLIC)
+                ->setParameter('user', $user);
+        }
+
+        return $queryBuilder->getQuery()->getOneOrNullResult();
+    }
+
+    /**
+     * Récupère les recettes d'un utilisateur pour son carnet.
+     * @return Recipe[]
+     */
+    public function findByAuthor(User $author): array
+    {
+        return $this->createQueryBuilder('r')
+            ->andWhere('r.author = :author')
+            ->andWhere('r.isHidden = false')
+            ->setParameter('author', $author)
+            ->orderBy('r.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
 }

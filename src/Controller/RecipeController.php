@@ -7,6 +7,7 @@ use App\Entity\RecipeIngredient;
 use App\Entity\User;
 use App\Form\RecipeType;
 use App\Interface\RecipeManagerInterface;
+use App\Repository\RecipeRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
@@ -48,6 +49,35 @@ final class RecipeController extends AbstractController
 
         return $this->render('recipe/new.html.twig', [
             'form' => $form,
+        ]);
+    }
+
+    #[Route('/', name: 'app_discover', methods: ['GET'])]
+    public function index(RecipeRepository $recipeRepository): Response
+    {
+        $recipes = $recipeRepository->findPublicRecipes();
+
+        return $this->render('discover/index.html.twig', [
+            'recipes' => $recipes,
+        ]);
+    }
+
+    #[Route('/recette/{id}', name: 'app_recipe_show', methods: ['GET'])]
+    public function show(int $id, RecipeRepository $recipeRepository): Response
+    {
+        $user = $this->getUser();
+
+        $recipe = $recipeRepository->findVisibleById(
+            $id,
+            $user instanceof User ? $user : null
+        );
+
+        if (!$recipe) {
+            throw $this->createNotFoundException('Cette recette n’existe pas.');
+        }
+
+        return $this->render('recipe/show.html.twig', [
+            'recipe' => $recipe,
         ]);
     }
 }
