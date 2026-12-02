@@ -41,7 +41,7 @@ final class RecipeController extends AbstractController
 
                 $this->addFlash('success', 'Votre recette a bien été créée.');
 
-                return $this->redirectToRoute('app_recipe_new');
+                return $this->redirectToRoute('app_recipe_show', ['id' => $recipe->getId()]);
             } catch (\InvalidArgumentException $exception) {
                 $form->addError(new FormError($exception->getMessage()));
             }
@@ -80,4 +80,89 @@ final class RecipeController extends AbstractController
             'recipe' => $recipe,
         ]);
     }
+
+
+    #[IsGranted('ROLE_MEMBER')]
+    #[Route('/recette/{id}/modifier', name: 'app_recipe_edit', methods: ['GET', 'POST'])]
+    public function edit( int $id, Request $request, RecipeRepository $recipeRepository, RecipeManagerInterface $recipeManager
+    ): Response {
+        $recipe = $recipeRepository->find($id);
+
+        if (!$recipe) {
+            throw $this->createNotFoundException('Cette recette n’existe pas.');
+        }
+
+        $user = $this->getUser();
+
+        if (
+            $recipe->getAuthor() !== $user
+            && !$this->isGranted('ROLE_ADMIN')
+        ) {
+            throw $this->createAccessDeniedException();
+        }
+
+        $form = $this->createForm(RecipeType::class, $recipe);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $imageFile = $form->get('image')->getData();
+
+            try {
+                $recipeManager->update($recipe, $imageFile);
+
+                $this->addFlash('success', 'Votre recette a bien été modifiée.');
+
+                return $this->redirectToRoute('app_recipe_show', [
+                    'id' => $recipe->getId(),
+                ]);
+            } catch (\InvalidArgumentException $exception) {
+                $form->addError(new FormError($exception->getMessage()));
+            }
+        }
+
+        return $this->render('recipe/edit.html.twig', [
+            'form' => $form,
+            'recipe' => $recipe,
+        ]);
+    }
+
+
+    #[IsGranted('ROLE_MEMBER')]
+    #[Route('/recette/{id}/supprimer', name: 'app_recipe_delete', methods: ['POST'])]
+    public function delete(
+        int $id,
+        Request $request,
+        RecipeRepository $recipeRepository,
+        RecipeManagerInterface $recipeManager
+    ): Response {
+        $recipe = $recipeRepository->find($id);
+
+        if (!$recipe) {
+            throw $this->createNotFoundException('Cette recette n’existe pas.');
+        }
+
+        $user = $this->getUser();
+
+        if (
+            $recipe->getAuthor() !== $user
+            && !$this->isGranted('ROLE_ADMIN')
+        ) {
+            throw $this->createAccessDeniedException();
+        }
+
+        if (!$this->isCsrfTokenValid(
+            'delete_recipe_' . $recipe->getId(),
+            $request->request->get('_token')
+        )) {
+            throw $this->createAccessDeniedException('Jeton CSRF invalide.');
+        }
+
+        $recipeManager->delete($recipe);
+
+        $this->addFlash('success', 'Votre recette a bien été supprimée.');
+
+        return $this->redirectToRoute('app_carnet');
+    }
+
+
 }

@@ -64,25 +64,26 @@ class Recipe
     /**
      * @var Collection<int, Step>
      */
-    #[ORM\OneToMany(targetEntity: Step::class, mappedBy: 'recipe',cascade:['persist'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Step::class, mappedBy: 'recipe',cascade:['persist', 'remove'], orphanRemoval: true)]
+    #[Assert\Count( min: 1, minMessage: 'Veuillez ajouter au moins une étape à votre recette.' )]
     private Collection $steps;
 
     /**
      * @var Collection<int, RecipeIngredient>
      */
-    #[ORM\OneToMany(targetEntity: RecipeIngredient::class, mappedBy: 'recipe', cascade: ['persist'], orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: RecipeIngredient::class, mappedBy: 'recipe', cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $recipeIngredients;
 
     /**
      * @var Collection<int, CollectionRecipe>
      */
-    #[ORM\OneToMany(targetEntity: CollectionRecipe::class, mappedBy: 'recipe', orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: CollectionRecipe::class, mappedBy: 'recipe',cascade: ['remove'], orphanRemoval: true)]
     private Collection $collectionRecipes;
 
     /**
      * @var Collection<int, Favorite>
      */
-    #[ORM\OneToMany(targetEntity: Favorite::class, mappedBy: 'recipe', orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Favorite::class, mappedBy: 'recipe', cascade: ['remove'], orphanRemoval: true)]
     private Collection $favorites;
 
     public function __construct()

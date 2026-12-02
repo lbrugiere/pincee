@@ -16,9 +16,63 @@ class RecipeManager implements RecipeManagerInterface
     ) {
     }
 
-    public function create( Recipe $recipe, User $author, ?UploadedFile $imageFile
+    public function create(
+        Recipe $recipe,
+        User $author,
+        ?UploadedFile $imageFile
     ): void {
-        // Vérifier les doublons d'ingrédients
+        $this->validateIngredients($recipe);
+
+        $recipe->setAuthor($author);
+
+        $this->setStepPositions($recipe);
+
+        if ($imageFile) {
+            $filename = $this->recipeImageManager->upload($imageFile);
+            $recipe->setImage($filename);
+        }
+
+        $this->entityManager->persist($recipe);
+        $this->entityManager->flush();
+    }
+
+    public function update(
+        Recipe $recipe,
+        ?UploadedFile $imageFile
+    ): void {
+        $this->validateIngredients($recipe);
+
+        $this->setStepPositions($recipe);
+
+        // Remplacer l'image uniquement si une nouvelle est envoyée
+        if ($imageFile) {
+            $oldImage = $recipe->getImage();
+            $newFilename = $this->recipeImageManager->upload($imageFile);
+
+            $recipe->setImage($newFilename);
+
+            $this->entityManager->flush();
+
+            $this->recipeImageManager->delete($oldImage);
+
+            return;
+        }
+
+        $this->entityManager->flush();
+    }
+
+    public function delete(Recipe $recipe): void
+    {
+        $image = $recipe->getImage();
+
+        $this->entityManager->remove($recipe);
+        $this->entityManager->flush();
+
+        $this->recipeImageManager->delete($image);
+    }
+
+    private function validateIngredients(Recipe $recipe): void
+    {
         $ingredientIds = [];
 
         foreach ($recipe->getRecipeIngredients() as $recipeIngredient) {
@@ -38,26 +92,15 @@ class RecipeManager implements RecipeManagerInterface
 
             $ingredientIds[] = $ingredientId;
         }
+    }
 
-        // Associer la recette à son auteur
-        $recipe->setAuthor($author);
-
-        // Attribuer une position à chaque étape
+    private function setStepPositions(Recipe $recipe): void
+    {
         $position = 1;
 
         foreach ($recipe->getSteps() as $step) {
             $step->setPosition($position);
             $position++;
         }
-
-        // Gérer la photo si elle existe
-        if ($imageFile) {
-            $filename = $this->recipeImageManager->upload($imageFile);
-            $recipe->setImage($filename);
-        }
-
-        // Enregistrer la recette
-        $this->entityManager->persist($recipe);
-        $this->entityManager->flush();
     }
 }

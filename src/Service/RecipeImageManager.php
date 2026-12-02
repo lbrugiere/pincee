@@ -8,7 +8,10 @@ use Symfony\Component\Validator\Constraints\File;
 
 class RecipeImageManager
 {
-    public function __construct(private readonly string $recipesDirectory, private readonly ValidatorInterface $validator) {
+    public function __construct(
+        private readonly string $recipesDirectory,
+        private readonly ValidatorInterface $validator
+    ) {
     }
 
     public function upload(UploadedFile $imageFile): string
@@ -35,5 +38,23 @@ class RecipeImageManager
         $imageFile->move($this->recipesDirectory, $newFilename);
 
         return $newFilename;
+    }
+
+    public function delete(?string $filename): void
+    {
+        if ($filename === null || $filename === '') {
+            return;
+        }
+
+        // Empêcher toute suppression en dehors du dossier des recettes
+        if (basename($filename) !== $filename) {
+            return;
+        }
+
+        $filePath = $this->recipesDirectory . '/' . $filename;
+
+        if (is_file($filePath)) {
+            unlink($filePath);
+        }
     }
 }

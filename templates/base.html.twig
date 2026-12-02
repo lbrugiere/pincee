@@ -39,6 +39,8 @@
             </header>
         {% endif %}
         <main>
+            {% include 'partials/_flash_messages.html.twig' %}
+
             {% block body %}{% endblock %}
         </main>
         {% if app.request.attributes.get('_route') not in ['app_login', 'app_register'] %}
