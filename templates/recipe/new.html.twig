@@ -9,6 +9,7 @@
         <p>Partagez une nouvelle recette avec votre carnet.</p>
 
         {{ form_start(form) }}
+        {{ form_errors(form) }}
 
             {{ form_row(form.title) }}
             {{ form_row(form.description) }}
@@ -20,7 +21,7 @@
             <small class="form-text text-muted">
                 Une recette privée n'est visible que par vous.
             </small>
-            
+
             {{ form_row(form.image) }}
 
             <h2>Ingrédients</h2>

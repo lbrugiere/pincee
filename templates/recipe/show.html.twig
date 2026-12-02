@@ -75,17 +75,19 @@
                 </div>
             {% endfor %}
 
-            {% if app.user and app.user == recipe.author %}
-                <div class="mt-4">
-                    <a href="#" class="btn btn-outline-primary">
+            {% if app.user and (app.user == recipe.author or is_granted('ROLE_ADMIN')) %}
+                <div class="mt-4 d-flex gap-2">
+                    <a
+                        href="{{ path('app_recipe_edit', {id: recipe.id}) }}"
+                        class="btn btn-outline-primary"
+                    >
                         Modifier
                     </a>
 
-                    <button type="button" class="btn btn-outline-danger">
-                        Supprimer
-                    </button>
+                    {{ include('partials/_delete_confirmation.html.twig', {recipe: recipe}) }}
                 </div>
             {% endif %}
+
         </article>
     </div>
 {% endblock %}

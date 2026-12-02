@@ -21,6 +21,7 @@ body {
     font-family: var(--font-body);
     color: var(--color-brown);
     background-color: var(--color-cream);
+    padding-bottom: 90px;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -245,4 +246,85 @@ h1, h2, h3, h4, h5, h6 {
     margin: 0.4rem 0 0;
     font-size: 0.9rem;
     font-style: italic;
+}
+
+
+/* Confirmation de suppression */
+.delete-recipe-container {
+    position: relative;
+}
+
+.delete-recipe-confirmation {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    right: 0;
+    z-index: 20;
+    width: 280px;
+    padding: 1.1rem;
+    background-color: var(--color-cream);
+    border: 1px solid rgba(46, 38, 32, 0.12);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(46, 38, 32, 0.14);
+}
+
+.delete-recipe-confirmation[hidden] {
+    display: none;
+}
+
+.delete-recipe-confirmation p {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--color-brown);
+}
+
+.delete-recipe-confirmation span {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: #777168;
+}
+
+.delete-recipe-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.delete-recipe-actions form {
+    margin: 0;
+}
+
+.btn-cancel-delete,
+.btn-confirm-delete {
+    padding: 0.4rem 0.75rem;
+    border-radius: 7px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-cancel-delete {
+    border: 1px solid var(--color-green);
+    background: transparent;
+    color: var(--color-green);
+}
+
+.btn-cancel-delete:hover {
+    background: var(--color-light-green);
+}
+
+.btn-confirm-delete {
+    border: 1px solid var(--color-terracotta);
+    background: var(--color-terracotta);
+    color: var(--color-white);
+}
+
+.btn-confirm-delete:hover {
+    background: #984326;
+    border-color: #984326;
 }
