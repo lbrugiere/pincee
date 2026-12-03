@@ -80,19 +80,12 @@ class Recipe
     #[ORM\OneToMany(targetEntity: CollectionRecipe::class, mappedBy: 'recipe',cascade: ['remove'], orphanRemoval: true)]
     private Collection $collectionRecipes;
 
-    /**
-     * @var Collection<int, Favorite>
-     */
-    #[ORM\OneToMany(targetEntity: Favorite::class, mappedBy: 'recipe', cascade: ['remove'], orphanRemoval: true)]
-    private Collection $favorites;
-
     public function __construct()
     {
         $this->createdAt = new \DateTimeImmutable();
         $this->steps = new ArrayCollection();
         $this->recipeIngredients = new ArrayCollection();
         $this->collectionRecipes = new ArrayCollection();
-        $this->favorites = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -303,31 +296,6 @@ class Recipe
     public function removeCollectionRecipe(CollectionRecipe $collectionRecipe): static
     {
         $this->collectionRecipes->removeElement($collectionRecipe);
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, Favorite>
-     */
-    public function getFavorites(): Collection
-    {
-        return $this->favorites;
-    }
-
-    public function addFavorite(Favorite $favorite): static
-    {
-        if (!$this->favorites->contains($favorite)) {
-            $this->favorites->add($favorite);
-            $favorite->setRecipe($this);
-        }
-
-        return $this;
-    }
-
-    public function removeFavorite(Favorite $favorite): static
-    {
-        $this->favorites->removeElement($favorite);
 
         return $this;
     }

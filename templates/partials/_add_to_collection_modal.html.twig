@@ -1,0 +1,81 @@
+<div class="mt-4">
+    <button
+        type="button"
+        class="btn btn-outline-primary"
+        onclick="
+            document.getElementById('addToCollectionModal').hidden = false;
+            document.getElementById('addCollectionOverlay').hidden = false;
+        "
+    >
+        Ajouter à une collection
+    </button>
+</div>
+
+<div
+    id="addCollectionOverlay"
+    class="add-collection-overlay"
+    hidden
+    onclick="
+        document.getElementById('addToCollectionModal').hidden = true;
+        this.hidden = true;
+    "
+></div>
+
+<div
+    id="addToCollectionModal"
+    class="add-collection-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="addCollectionTitle"
+    hidden
+>
+    <h2 id="addCollectionTitle">Ajouter à une collection</h2>
+
+    {% if collections is empty %}
+        <p>
+            Vous n'avez pas encore créé de collection.
+            Rendez-vous dans « Mes collections » pour en créer une.
+        </p>
+    {% else %}
+        <form method="post" action="{{ path('app_collection_add_recipe', {id: recipe.id}) }}">
+            <input
+                type="hidden"
+                name="_token"
+                value="{{ csrf_token('add_recipe_to_collections_' ~ recipe.id) }}"
+            >
+
+            {% for collection in collections %}
+                <div class="form-check mb-2">
+                    <input
+                        class="form-check-input"
+                        type="checkbox"
+                        name="collectionIds[]"
+                        value="{{ collection.id }}"
+                        id="collection-{{ collection.id }}"
+                    >
+
+                    <label class="form-check-label" for="collection-{{ collection.id }}">
+                        {{ collection.name }}
+                    </label>
+                </div>
+            {% endfor %}
+
+            <div class="delete-recipe-actions mt-3">
+                <button
+                    type="button"
+                    class="btn-cancel-delete"
+                    onclick="
+                        document.getElementById('addToCollectionModal').hidden = true;
+                        document.getElementById('addCollectionOverlay').hidden = true;
+                    "
+                >
+                    Annuler
+                </button>
+
+                <button type="submit" class="btn-confirm-delete">
+                    Ajouter
+                </button>
+            </div>
+        </form>
+    {% endif %}
+</div>

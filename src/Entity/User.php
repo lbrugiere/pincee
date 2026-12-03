@@ -82,18 +82,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: RecipeCollection::class, mappedBy: 'owner')]
     private Collection $recipeCollections;
 
-    /**
-     * @var Collection<int, Favorite>
-     */
-    #[ORM\OneToMany(targetEntity: Favorite::class, mappedBy: 'owner', orphanRemoval: true)]
-    private Collection $favorites;
-
     public function __construct()
     {
         $this->createdAt = new \DateTimeImmutable();
         $this->recipes = new ArrayCollection();
         $this->recipeCollections = new ArrayCollection();
-        $this->favorites = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -271,31 +264,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function removeRecipeCollection(RecipeCollection $recipeCollection): static
     {
         $this->recipeCollections->removeElement($recipeCollection);
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, Favorite>
-     */
-    public function getFavorites(): Collection
-    {
-        return $this->favorites;
-    }
-
-    public function addFavorite(Favorite $favorite): static
-    {
-        if (!$this->favorites->contains($favorite)) {
-            $this->favorites->add($favorite);
-            $favorite->setOwner($this);
-        }
-
-        return $this;
-    }
-
-    public function removeFavorite(Favorite $favorite): static
-    {
-        $this->favorites->removeElement($favorite);
 
         return $this;
     }
