@@ -15,4 +15,5 @@ enum IngredientUnit: string
     case PINCH = 'pincée';
     case SLICE = 'tranche';
     case CLOVE = 'gousse';
+    case TO_TASTE = 'au goût';
 }
