@@ -3,8 +3,78 @@
 {% block title %}Mon carnet | Pincée{% endblock %}
 
 {% block body %}
-    <div class="container py-5">
-        <h1>Mon carnet</h1>
-        <p>Bienvenue sur ton espace personnel Pincée !</p>
+    <div class="container py-5 carnet-container">
+
+        <div class="carnet-header">
+            <div>
+                <h1>Mon carnet</h1>
+                <p>Retrouvez toutes les recettes que vous avez créées.</p>
+            </div>
+
+            <a href="{{ path('app_recipe_new') }}" class="btn btn-primary">
+                + Ajouter une recette
+            </a>
+        </div>
+
+        {% if recipes is empty %}
+            <div class="carnet-empty">
+                <h2>Votre carnet est encore vide</h2>
+                <p>
+                    Il est temps d'y ajouter vos premières recettes
+                    et de commencer votre collection !
+                </p>
+                <a href="{{ path('app_recipe_new') }}" class="btn btn-primary">
+                    Créer ma première recette
+                </a>
+            </div>
+        {% else %}
+            <div class="carnet-recipes">
+                {% for recipe in recipes %}
+                    <article class="carnet-recipe">
+
+                        {% if recipe.image %}
+                            <img
+                                src="{{ asset('uploads/recipes/' ~ recipe.image) }}"
+                                alt="{{ recipe.title }}"
+                                class="carnet-recipe-image"
+                            >
+                        {% endif %}
+
+                        <div class="carnet-recipe-content">
+                            <div class="carnet-recipe-heading">
+                                <h2>{{ recipe.title }}</h2>
+
+                                {% if recipe.visibility.value == 'private' %}
+                                    <span class="carnet-visibility carnet-visibility-private">
+                                        Privée
+                                    </span>
+                                {% else %}
+                                    <span class="carnet-visibility carnet-visibility-public">
+                                        Publique
+                                    </span>
+                                {% endif %}
+                            </div>
+
+                            <p class="carnet-recipe-category">
+                                {{ recipe.category.name }}
+                            </p>
+
+                            <p class="carnet-recipe-time">
+                                {{ recipe.prepTime + (recipe.cookTime ?? 0) }} min
+                            </p>
+
+                            <a
+                                href="{{ path('app_recipe_show', {id: recipe.id}) }}"
+                                class="btn btn-outline-primary"
+                            >
+                                Voir la recette
+                            </a>
+                        </div>
+
+                    </article>
+                {% endfor %}
+            </div>
+        {% endif %}
+
     </div>
 {% endblock %}

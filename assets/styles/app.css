@@ -328,3 +328,155 @@ h1, h2, h3, h4, h5, h6 {
     background: #984326;
     border-color: #984326;
 }
+
+
+/* Carnet de recettes */
+.carnet-container {
+    max-width: 1000px;
+}
+
+.carnet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.carnet-header h1 {
+    font-family: var(--font-heading);
+    color: var(--color-brown);
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+.carnet-header p {
+    color: #777;
+    margin-bottom: 0;
+}
+
+.carnet-empty {
+    text-align: center;
+    padding: 70px 20px;
+    background-color: var(--color-cream);
+    border-radius: 12px;
+}
+
+.carnet-empty h2 {
+    font-family: var(--font-heading);
+    color: var(--color-brown);
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+}
+
+.carnet-empty p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.carnet-recipes {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.carnet-recipe {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 18px;
+    background-color: #fff;
+    border: 1px solid #e8e3da;
+    border-radius: 12px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.carnet-recipe:hover {
+    box-shadow: 0 4px 15px rgba(46, 38, 32, 0.08);
+    transform: translateY(-2px);
+}
+
+.carnet-recipe-image {
+    width: 150px;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.carnet-recipe-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.carnet-recipe-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.carnet-recipe-heading h2 {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    color: var(--color-brown);
+    margin: 0;
+}
+
+.carnet-visibility {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.carnet-visibility-private {
+    background-color: #f1e8dc;
+    color: var(--color-brown);
+}
+
+.carnet-visibility-public {
+    background-color: #e3e8dc;
+    color: var(--color-green);
+}
+
+.carnet-recipe-category,
+.carnet-recipe-time {
+    color: #777;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+.carnet-recipe-content .btn {
+    margin-top: 8px;
+}
+
+/* Version mobile */
+
+@media (max-width: 576px) {
+    .carnet-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .carnet-header h1 {
+        font-size: 2rem;
+    }
+
+    .carnet-recipe {
+        align-items: flex-start;
+        gap: 14px;
+        padding: 12px;
+    }
+
+    .carnet-recipe-image {
+        width: 100px;
+        height: 110px;
+    }
+
+    .carnet-recipe-heading h2 {
+        font-size: 1.3rem;
+    }
+}
