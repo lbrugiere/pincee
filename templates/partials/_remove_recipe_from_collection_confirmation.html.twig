@@ -1,0 +1,46 @@
+<div class="delete-recipe-container">
+    <button
+        type="button"
+        class="btn btn-outline-danger"
+        onclick="document.getElementById('removeRecipeFromCollection{{ recipe.id }}').hidden = false"
+    >
+        Retirer
+    </button>
+
+    <div
+        id="removeRecipeFromCollection{{ recipe.id }}"
+        class="delete-recipe-confirmation"
+        hidden
+    >
+        <p>Retirer cette recette de la collection ?</p>
+        <span>La recette restera disponible sur le site.</span>
+
+        <div class="delete-recipe-actions">
+            <button
+                type="button"
+                class="btn-cancel-delete"
+                onclick="this.closest('.delete-recipe-confirmation').hidden = true"
+            >
+                Annuler
+            </button>
+
+            <form
+                method="post"
+                action="{{ path('app_collection_remove_recipe', {
+                    collectionId: collection.id,
+                    recipeId: recipe.id
+                }) }}"
+            >
+                <input
+                    type="hidden"
+                    name="_token"
+                    value="{{ csrf_token('remove_recipe_from_collection_' ~ collection.id ~ '_' ~ recipe.id) }}"
+                >
+
+                <button type="submit" class="btn-confirm-delete">
+                    Confirmer
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -9,6 +9,7 @@ use App\Form\RecipeType;
 use App\Interface\RecipeManagerInterface;
 use App\Interface\IngredientManagerInterface;
 use App\Repository\RecipeRepository;
+use App\Repository\RecipeCollectionRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
@@ -67,8 +68,8 @@ final class RecipeController extends AbstractController
     }
 
     #[Route('/recette/{id}', name: 'app_recipe_show', methods: ['GET'])]
-    public function show(int $id, RecipeRepository $recipeRepository): Response
-    {
+    public function show( int $id, RecipeRepository $recipeRepository, RecipeCollectionRepository $collectionRepository
+    ): Response {
         $user = $this->getUser();
 
         $recipe = $recipeRepository->findVisibleById(
@@ -80,8 +81,15 @@ final class RecipeController extends AbstractController
             throw $this->createNotFoundException('Cette recette n’existe pas.');
         }
 
+        $collections = [];
+
+        if ($user instanceof User) {
+            $collections = $collectionRepository->findByOwner($user);
+        }
+
         return $this->render('recipe/show.html.twig', [
             'recipe' => $recipe,
+            'collections' => $collections,
         ]);
     }
 

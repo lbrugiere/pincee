@@ -73,7 +73,20 @@
                     <h3>Étape {{ step.position }}</h3>
                     <p>{{ step.content }}</p>
                 </div>
+
             {% endfor %}
+                {% if app.user %}
+                    {{ include('partials/_add_to_collection_modal.html.twig', {
+                        recipe: recipe,
+                        collections: collections
+                    }) }}
+                {% else %}
+                    <div class="mt-4">
+                        <a href="{{ path('app_login') }}" class="btn btn-outline-primary">
+                            Connectez-vous pour ajouter cette recette à une collection
+                        </a>
+                    </div>
+            {% endif %}
 
             {% if app.user and (app.user == recipe.author or is_granted('ROLE_ADMIN')) %}
                 <div class="mt-4 d-flex gap-2">
@@ -84,7 +97,7 @@
                         Modifier
                     </a>
 
-                    {{ include('partials/_delete_confirmation.html.twig', {recipe: recipe}) }}
+                    {{ include('partials/_delete_recipe_confirmation.html.twig', {recipe: recipe}) }}
                 </div>
             {% endif %}
 

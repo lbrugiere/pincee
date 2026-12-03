@@ -3,6 +3,9 @@
 namespace App\Repository;
 
 use App\Entity\CollectionRecipe;
+use App\Entity\RecipeCollection;
+use App\Enum\RecipeVisibility;
+use App\Entity\Recipe;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -16,28 +19,31 @@ class CollectionRecipeRepository extends ServiceEntityRepository
         parent::__construct($registry, CollectionRecipe::class);
     }
 
-//    /**
-//     * @return CollectionRecipe[] Returns an array of CollectionRecipe objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('c')
-//            ->andWhere('c.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('c.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    public function findVisibleRecipesByCollection(RecipeCollection $collection): array
+    {
+        return $this->createQueryBuilder('cr')
+            ->join('cr.recipe', 'r')
+            ->andWhere('cr.recipeCollection = :collection')
+            ->andWhere('r.isHidden = false')
+            ->andWhere(
+                '(r.visibility = :public OR r.author = :owner)'
+            )
+            ->setParameter('collection', $collection)
+            ->setParameter('public', RecipeVisibility::PUBLIC)
+            ->setParameter('owner', $collection->getOwner())
+            ->orderBy('cr.addedAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
 
-//    public function findOneBySomeField($value): ?CollectionRecipe
-//    {
-//        return $this->createQueryBuilder('c')
-//            ->andWhere('c.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+    public function findOneByCollectionAndRecipe( RecipeCollection $collection, Recipe $recipe
+    ): ?CollectionRecipe {
+        return $this->createQueryBuilder('cr')
+            ->andWhere('cr.recipeCollection = :collection')
+            ->andWhere('cr.recipe = :recipe')
+            ->setParameter('collection', $collection)
+            ->setParameter('recipe', $recipe)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }

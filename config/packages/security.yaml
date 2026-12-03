@@ -42,7 +42,7 @@ security:
     # Note: Only the *first* matching rule is applied
     access_control:
         - { path: ^/admin, roles: ROLE_ADMIN }
-        - { path: ^/(carnet|favoris|profil|collections|que-cuisiner|recette), roles: ROLE_MEMBER }
+        - { path: ^/(carnet|profil|collections|que-cuisiner|recette), roles: ROLE_MEMBER }
 
 when@test:
     security:
