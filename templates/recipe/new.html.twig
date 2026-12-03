@@ -25,10 +25,12 @@
             {{ form_row(form.image) }}
 
             <h2>Ingrédients</h2>
-            <div
-                class="row g-3"
-                data-controller="ingredient-collection"
-            >
+                <div
+                    class="row g-3"
+                    data-controller="ingredient-collection"
+                    data-ingredient-create-url="{{ path('app_ingredient_create') }}"
+                    data-ingredient-csrf-token="{{ csrf_token('create_ingredient') }}"
+                >
                 {{ form_widget(form.recipeIngredients) }}
 
                 <button
