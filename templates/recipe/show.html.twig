@@ -54,7 +54,7 @@
                 {% for recipeIngredient in recipe.recipeIngredients %}
                     <li>
                         {% if recipeIngredient.quantity %}
-                            {{ recipeIngredient.quantity }}
+                            {{ recipeIngredient.quantity|number_format(2, '.', '')|trim('0', 'right')|trim('.', 'right') }}
                         {% endif %}
 
                         {% if recipeIngredient.unit %}

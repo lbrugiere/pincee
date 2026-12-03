@@ -7,6 +7,7 @@ use App\Entity\RecipeIngredient;
 use App\Entity\User;
 use App\Form\RecipeType;
 use App\Interface\RecipeManagerInterface;
+use App\Interface\IngredientManagerInterface;
 use App\Repository\RecipeRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormError;
@@ -14,6 +15,9 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\Security\Csrf\CsrfToken;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 final class RecipeController extends AbstractController
 {
@@ -164,5 +168,41 @@ final class RecipeController extends AbstractController
         return $this->redirectToRoute('app_carnet');
     }
 
+    #[IsGranted('ROLE_MEMBER')]
+    #[Route('/ingredient/ajouter', name: 'app_ingredient_create', methods: ['POST'])]
+    public function createIngredient( Request $request, IngredientManagerInterface $ingredientManager, CsrfTokenManagerInterface $csrfTokenManager
+    ): JsonResponse {
+        $csrfToken = new CsrfToken(
+            'create_ingredient',
+            $request->headers->get('X-CSRF-TOKEN')
+        );
 
+        if (!$csrfTokenManager->isTokenValid($csrfToken)) {
+            return $this->json([
+                'error' => 'Jeton de sécurité invalide.',
+            ], Response::HTTP_FORBIDDEN);
+        }
+        
+        $data = json_decode($request->getContent(), true);
+        $name = trim($data['name'] ?? '');
+
+        if ($name === '') {
+            return $this->json([
+                'error' => 'Le nom de l’ingrédient est obligatoire.',
+            ], Response::HTTP_BAD_REQUEST);
+        }
+
+        if (mb_strlen($name) > 100) {
+            return $this->json([
+                'error' => 'Le nom de l’ingrédient ne doit pas dépasser 100 caractères.',
+            ], Response::HTTP_BAD_REQUEST);
+        }
+
+        $ingredient = $ingredientManager->findOrCreate($name);
+
+        return $this->json([
+            'value' => $ingredient->getId(),
+            'text' => $ingredient->getName(),
+        ]);
+    }
 }
