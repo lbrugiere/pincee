@@ -583,3 +583,77 @@ h1, h2, h3, h4, h5, h6 {
         font-size: 0.85rem;
     }
 }
+
+/* Recherche d'ingrédients */
+[data-controller="ingredient-search"] .ts-control {
+    min-height: 42px;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #D8D8D0;
+    border-radius: 8px;
+    background: #FFFFFF;
+    box-shadow: none;
+    font-family: var(--font-body);
+}
+
+[data-controller="ingredient-search"] .ts-control > .item {
+    display: none !important;
+}
+
+[data-controller="ingredient-search"] .ts-control input {
+    min-width: 150px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+}
+
+[data-controller="ingredient-search"] .ts-control input::placeholder {
+    color: #99958E;
+}
+
+[data-controller="ingredient-search"] .ts-wrapper.focus .ts-control {
+    border-color: var(--color-green);
+    box-shadow: 0 0 0 3px rgba(79, 107, 79, 0.12);
+}
+
+/* Zone des ingrédients sélectionnés */
+.selected-ingredients-container {
+    margin-top: 1rem;
+}
+
+.selected-ingredients-label {
+    margin-bottom: 0.6rem;
+    color: var(--color-brown);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.selected-ingredients {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.selected-ingredient {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid rgba(79, 107, 79, 0.25);
+    border-radius: 20px;
+    background: var(--color-light-green);
+    color: var(--color-green);
+    font-size: 0.9rem;
+}
+
+.selected-ingredient button {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--color-green);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.selected-ingredient button:hover {
+    color: var(--color-terracotta);
+}

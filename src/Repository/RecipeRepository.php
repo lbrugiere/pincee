@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Recipe;
 use App\Enum\RecipeVisibility;
+use App\Enum\IngredientUnit;
 use App\Entity\User;
 use App\Entity\Category;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -87,4 +88,82 @@ class RecipeRepository extends ServiceEntityRepository
 
         return $queryBuilder->getQuery()->getResult();
     }
+
+    /**
+     * Récupère les recettes accessibles et calcule leur correspondance
+     * avec les ingrédients sélectionnés.
+     * @param int[] $ingredientIds
+     * @return array<int, array{
+     *     recipe: Recipe,
+     *     score: float,
+     *     matched: int,
+     *     missing: int
+     * }>
+     */
+    public function findMatchingRecipes(array $ingredientIds, User $user): array
+    {
+        if (empty($ingredientIds)) {
+            return [];
+        }
+
+        $recipes = $this->createQueryBuilder('r')
+            ->distinct()
+            ->innerJoin('r.recipeIngredients', 'ri')
+            ->innerJoin('ri.ingredient', 'i')
+            ->andWhere('i.id IN (:ingredientIds)')
+            ->andWhere('r.isHidden = false')
+            ->andWhere('(r.author = :user OR r.visibility = :visibility)')
+            ->setParameter('ingredientIds', $ingredientIds)
+            ->setParameter('user', $user)
+            ->setParameter('visibility', RecipeVisibility::PUBLIC)
+            ->getQuery()
+            ->getResult();
+
+        $results = [];
+
+        foreach ($recipes as $recipe) {
+            $total = 0;
+            $matched = 0;
+
+            foreach ($recipe->getRecipeIngredients() as $recipeIngredient) {
+                // Les ingrédients "au goût" ne sont pas comptabilisés.
+                if ($recipeIngredient->getUnit() === IngredientUnit::TO_TASTE) {
+                    continue;
+                }
+
+                $total++;
+
+                if (in_array(
+                    $recipeIngredient->getIngredient()->getId(),
+                    $ingredientIds
+                )) {
+                    $matched++;
+                }
+            }
+
+            // On exclut les recettes sans ingrédient comptabilisable.
+            if ($total === 0 || $matched === 0) {
+                continue;
+            }
+
+            $missing = $total - $matched;
+            $score = ($matched / $total) * 100;
+
+            $results[] = [
+                'recipe' => $recipe,
+                'score' => $score,
+                'matched' => $matched,
+                'missing' => $missing,
+            ];
+        }
+
+        // Meilleur score d'abord, puis moins d'ingrédients manquants.
+        usort($results, static function (array $a, array $b): int {
+            return ($b['score'] <=> $a['score'])
+                ?: ($a['missing'] <=> $b['missing']);
+        });
+
+        return $results;
+    }
+
 }
