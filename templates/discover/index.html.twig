@@ -13,6 +13,8 @@
         <h1>Découvrir les recettes</h1>
         <p>Retrouvez toutes les recettes partagées avec la communauté.</p>
 
+        {% include 'partials/_category_filter.html.twig' %}
+
         {% if recipes is empty %}
             <p>Aucune recette publique pour le moment.</p>
         {% else %}

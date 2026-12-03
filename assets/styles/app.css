@@ -524,3 +524,62 @@ h1, h2, h3, h4, h5, h6 {
 .add-collection-overlay[hidden] {
     display: none;
 }
+
+
+/* Filtre par catégorie */
+.category-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.category-filter-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    border: 1px solid rgba(79, 107, 79, 0.3);
+    border-radius: 25px;
+    background-color: var(--color-white);
+    color: var(--color-green);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.category-filter-button:hover {
+    background-color: var(--color-light-green);
+    border-color: var(--color-green);
+    color: var(--color-green);
+}
+
+.category-filter-button.active {
+    background-color: var(--color-green);
+    border-color: var(--color-green);
+    color: var(--color-white);
+}
+
+.category-filter-button.active:hover {
+    background-color: #405940;
+    border-color: #405940;
+    color: var(--color-white);
+}
+
+/* Filtre sur mobile */
+@media (max-width: 576px) {
+    .category-filter {
+        gap: 8px;
+        margin-bottom: 24px;
+    }
+
+    .category-filter-button {
+        padding: 7px 14px;
+        font-size: 0.85rem;
+    }
+}

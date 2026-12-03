@@ -10,6 +10,7 @@ use App\Interface\RecipeManagerInterface;
 use App\Interface\IngredientManagerInterface;
 use App\Repository\RecipeRepository;
 use App\Repository\RecipeCollectionRepository;
+use App\Repository\CategoryRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
@@ -58,12 +59,21 @@ final class RecipeController extends AbstractController
     }
 
     #[Route('/', name: 'app_discover', methods: ['GET'])]
-    public function index(RecipeRepository $recipeRepository): Response
-    {
-        $recipes = $recipeRepository->findPublicRecipes();
+    public function index( Request $request, RecipeRepository $recipeRepository, CategoryRepository $categoryRepository
+    ): Response {
+        $categoryId = $request->query->get('category');
+
+        $category = $categoryId
+            ? $categoryRepository->find($categoryId)
+            : null;
+
+        $recipes = $recipeRepository->findPublicRecipes($category);
+        $categories = $categoryRepository->findAllOrderedByName();
 
         return $this->render('discover/index.html.twig', [
             'recipes' => $recipes,
+            'categories' => $categories,
+            'selectedCategory' => $category,
         ]);
     }
 

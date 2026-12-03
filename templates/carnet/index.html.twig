@@ -16,16 +16,26 @@
             </a>
         </div>
 
+        {% include 'partials/_category_filter.html.twig' %}
+
         {% if recipes is empty %}
             <div class="carnet-empty">
-                <h2>Votre carnet est encore vide</h2>
-                <p>
-                    Il est temps d'y ajouter vos premières recettes
-                    et de commencer votre collection !
-                </p>
-                <a href="{{ path('app_recipe_new') }}" class="btn btn-primary">
-                    Créer ma première recette
-                </a>
+                {% if selectedCategory %}
+                    <h2>Aucune recette dans cette catégorie</h2>
+                    <p>
+                        Vous n'avez pas encore ajouté de recette dans
+                        la catégorie « {{ selectedCategory.name }} ».
+                    </p>
+                {% else %}
+                    <h2>Votre carnet est encore vide</h2>
+                    <p>
+                        Il est temps d'y ajouter vos premières recettes
+                        et de commencer votre collection !
+                    </p>
+                    <a href="{{ path('app_recipe_new') }}" class="btn btn-primary">
+                        Créer ma première recette
+                    </a>
+                {% endif %}
             </div>
         {% else %}
             <div class="carnet-recipes">
