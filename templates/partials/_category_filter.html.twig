@@ -1,0 +1,17 @@
+<div class="category-filter">
+    <a
+        href="{{ path(app.request.attributes.get('_route')) }}"
+        class="category-filter-button {{ selectedCategory is null ? 'active' : '' }}"
+    >
+        Toutes
+    </a>
+
+    {% for category in categories %}
+        <a
+            href="{{ path(app.request.attributes.get('_route'), {category: category.id}) }}"
+            class="category-filter-button {{ selectedCategory and selectedCategory.id == category.id ? 'active' : '' }}"
+        >
+            {{ category.name }}
+        </a>
+    {% endfor %}
+</div>

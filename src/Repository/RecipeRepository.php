@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\Recipe;
 use App\Enum\RecipeVisibility;
 use App\Entity\User;
+use App\Entity\Category;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -19,18 +20,24 @@ class RecipeRepository extends ServiceEntityRepository
     }
 
     /**
-     * Récupère les recettes publiques pour les afficher sur la page d'accueil.
+     * Récupère les recettes publiques pour la page d'accueil.
      * @return Recipe[]
      */
-    public function findPublicRecipes(): array
+    public function findPublicRecipes(?Category $category = null): array
     {
-        return $this->createQueryBuilder('r')
+        $queryBuilder = $this->createQueryBuilder('r')
             ->andWhere('r.visibility = :visibility')
             ->andWhere('r.isHidden = false')
             ->setParameter('visibility', RecipeVisibility::PUBLIC)
-            ->orderBy('r.createdAt', 'DESC')
-            ->getQuery()
-            ->getResult();
+            ->orderBy('r.createdAt', 'DESC');
+
+        if ($category !== null) {
+            $queryBuilder
+                ->andWhere('r.category = :category')
+                ->setParameter('category', $category);
+        }
+
+        return $queryBuilder->getQuery()->getResult();
     }
 
     /**
@@ -64,14 +71,20 @@ class RecipeRepository extends ServiceEntityRepository
      * Récupère les recettes d'un utilisateur pour son carnet.
      * @return Recipe[]
      */
-    public function findByAuthor(User $author): array
+    public function findByAuthor(User $author, ?Category $category = null): array
     {
-        return $this->createQueryBuilder('r')
+        $queryBuilder = $this->createQueryBuilder('r')
             ->andWhere('r.author = :author')
             ->andWhere('r.isHidden = false')
             ->setParameter('author', $author)
-            ->orderBy('r.createdAt', 'DESC')
-            ->getQuery()
-            ->getResult();
+            ->orderBy('r.createdAt', 'DESC');
+
+        if ($category !== null) {
+            $queryBuilder
+                ->andWhere('r.category = :category')
+                ->setParameter('category', $category);
+        }
+
+        return $queryBuilder->getQuery()->getResult();
     }
 }
