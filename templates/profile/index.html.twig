@@ -1,20 +1,41 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello ProfileController!{% endblock %}
+{% block title %}Mon profil - Pincée{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+    <div class="container py-4">
+        <h1>Mon profil</h1>
 
-<div class="example-wrapper">
-    <h1>Hello  ✅</h1>
+        <section class="profile-informations">
+            <h2>Mes informations</h2>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>/var/www/html/src/Controller/ProfileController.php</code></li>
-        <li>Your template at <code>/var/www/html/templates/profile/index.html.twig</code></li>
-    </ul>
-</div>
+            <div>
+                <span>Pseudo</span>
+                <p>{{ user.username }}</p>
+            </div>
+
+            <div>
+                <span>Adresse e-mail</span>
+                <p>{{ user.email }}</p>
+            </div>
+
+            <div>
+                <span>Membre depuis</span>
+                <p>{{ user.createdAt|date('d/m/Y') }}</p>
+            </div>
+        </section>
+
+        <section class="profile-account">
+            <h2>Gestion du compte</h2>
+
+            <p>
+                Vous souhaitez quitter Pincée ?
+                Vous pouvez supprimer votre compte ainsi que les données qui y sont associées.
+            </p>
+
+            <a href="{{ path('app_profile_delete') }}" class="btn btn-danger">
+                Supprimer mon compte
+            </a>
+        </section>
+    </div>
 {% endblock %}
