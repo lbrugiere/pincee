@@ -25,6 +25,9 @@ services:
 
     App\Interface\RecipeManagerInterface:
         alias: App\Service\RecipeManager
+    
+    App\Interface\UserManagerInterface:
+        alias: App\Service\UserManager
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
