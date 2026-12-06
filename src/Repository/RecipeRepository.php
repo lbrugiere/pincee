@@ -166,4 +166,16 @@ class RecipeRepository extends ServiceEntityRepository
         return $results;
     }
 
+    /**
+     * Récupère toutes les recettes pour l'administration.
+     * @return Recipe[]
+     */
+    public function findAllForAdmin(): array
+    {
+        return $this->createQueryBuilder('r')
+            ->orderBy('r.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
 }

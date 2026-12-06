@@ -24,6 +24,12 @@ final class ProfileController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
+        if ($this->isGranted('ROLE_ADMIN')) {
+            return $this->render('admin/index.html.twig', [
+                'user' => $user,
+            ]);
+        }
+
         return $this->render('profile/index.html.twig', [
             'user' => $user,
         ]);

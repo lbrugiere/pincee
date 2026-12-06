@@ -16,6 +16,10 @@ class IngredientRepository extends ServiceEntityRepository
         parent::__construct($registry, Ingredient::class);
     }
 
+    /**
+     * Recherche un ingrédient par son nom sans tenir compte de la casse.
+     * @return Ingredient|null
+     */
     public function findOneByNameInsensitive(string $name): ?Ingredient
     {
         return $this->createQueryBuilder('i')
@@ -23,5 +27,17 @@ class IngredientRepository extends ServiceEntityRepository
             ->setParameter('name', trim($name))
             ->getQuery()
             ->getOneOrNullResult();
+    }
+
+    /**
+     * Récupère tous les ingrédients par ordre alphabétique.
+     * @return Ingredient[]
+     */
+    public function findAllOrderedByName(): array
+    {
+        return $this->createQueryBuilder('i')
+            ->orderBy('i.name', 'ASC')
+            ->getQuery()
+            ->getResult();
     }
 }

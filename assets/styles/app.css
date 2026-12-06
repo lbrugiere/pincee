@@ -657,3 +657,63 @@ h1, h2, h3, h4, h5, h6 {
 .selected-ingredient button:hover {
     color: var(--color-terracotta);
 }
+
+/* Administration - Liste des recettes */
+
+.admin-recipes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.admin-recipe-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem;
+    background-color: #FAF6EF;
+    border-radius: 12px;
+}
+
+.admin-recipe-image {
+    width: 140px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.admin-recipe-content {
+    flex: 1;
+}
+
+.admin-recipe-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.admin-recipe-heading h2 {
+    margin: 0;
+}
+
+.admin-recipe-content p {
+    margin: 0.4rem 0;
+}
+
+.admin-recipe-content form {
+    margin-top: 0.75rem;
+}
+
+@media (max-width: 576px) {
+    .admin-recipe-item {
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .admin-recipe-image {
+        width: 95px;
+        height: 100px;
+    }
+}

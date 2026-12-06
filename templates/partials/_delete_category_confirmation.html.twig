@@ -1,0 +1,39 @@
+<div class="delete-recipe-container">
+    <button
+        type="button"
+        class="btn btn-outline-danger"
+        onclick="document.getElementById('deleteCategoryConfirmation-{{ category.id }}').hidden = false"
+    >
+        Supprimer
+    </button>
+
+    <div id="deleteCategoryConfirmation-{{ category.id }}" class="delete-recipe-confirmation" hidden>
+        <p>Supprimer cette catégorie ?</p>
+        <span>Cette action est irréversible. Les recettes associées ne seront pas supprimées.</span>
+
+        <div class="delete-recipe-actions">
+            <button
+                type="button"
+                class="btn-cancel-delete"
+                onclick="this.closest('.delete-recipe-confirmation').hidden = true"
+            >
+                Annuler
+            </button>
+
+            <form
+                method="post"
+                action="{{ path('app_admin_category_delete', {id: category.id}) }}"
+            >
+                <input
+                    type="hidden"
+                    name="_token"
+                    value="{{ csrf_token('delete_category_' ~ category.id) }}"
+                >
+
+                <button type="submit" class="btn-confirm-delete">
+                    Supprimer
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

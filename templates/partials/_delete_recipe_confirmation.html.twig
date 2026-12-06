@@ -2,12 +2,12 @@
     <button
         type="button"
         class="btn btn-outline-danger"
-        onclick="document.getElementById('deleteRecipeConfirmation').hidden = false"
+        onclick="document.getElementById('deleteRecipeConfirmation-{{ recipe.id }}').hidden = false"
     >
         Supprimer
     </button>
 
-    <div id="deleteRecipeConfirmation" class="delete-recipe-confirmation" hidden>
+    <div id="deleteRecipeConfirmation-{{ recipe.id }}" class="delete-recipe-confirmation" hidden>
         <p>Supprimer cette recette ?</p>
         <span>Cette action est irréversible.</span>
 
@@ -22,7 +22,7 @@
 
             <form
                 method="post"
-                action="{{ path('app_recipe_delete', {id: recipe.id}) }}"
+                action="{{ path(delete_route|default('app_recipe_delete'), {id: recipe.id}) }}"
             >
                 <input
                     type="hidden"
