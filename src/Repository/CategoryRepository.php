@@ -27,4 +27,16 @@ class CategoryRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * Recherche une catégorie par son nom sans tenir compte de la casse.
+     */
+    public function findOneByNameInsensitive(string $name): ?Category
+    {
+        return $this->createQueryBuilder('c')
+            ->andWhere('LOWER(c.name) = LOWER(:name)')
+            ->setParameter('name', trim($name))
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }

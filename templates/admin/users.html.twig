@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des utilisateurs - Administration - Pincée{% endblock %}
+
+{% block body %}
+    <div class="container py-4">
+        <a href="{{ path('app_profile') }}" class="text-decoration-none">
+            ← Retour à l'administration
+        </a>
+
+        <div class="admin-header mt-3">
+            <h1>Gestion des utilisateurs</h1>
+            <p>Consulter les comptes inscrits sur Pincée.</p>
+        </div>
+
+        <section class="admin-section">
+            <h2>Utilisateurs inscrits ({{ users|length }})</h2>
+
+            {% if users is empty %}
+                <p>Aucun utilisateur inscrit pour le moment.</p>
+            {% else %}
+                <div class="admin-users-list">
+                    {% for user in users %}
+                        <article class="admin-user-item">
+                            <div>
+                                <h3>{{ user.username }}</h3>
+                                <p>{{ user.email }}</p>
+                                <span>
+                                    Inscrit le {{ user.createdAt|date('d/m/Y') }}
+                                </span>
+                            </div>
+
+                            <div>
+                                {% if 'ROLE_ADMIN' in user.roles %}
+                                    <span>Administrateur</span>
+                                {% else %}
+                                    <span>Membre</span>
+                                {% endif %}
+
+                                {% if user.isBlocked %}
+                                    <span>Compte bloqué</span>
+                                {% else %}
+                                    <span>Compte actif</span>
+                                {% endif %}
+                                
+                                {% include 'partials/_delete_user_confirmation.html.twig' with {
+                                    user: user
+                                } %}
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}

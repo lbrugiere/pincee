@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des ingrédients - Administration - Pincée{% endblock %}
+
+{% block body %}
+    <div class="container py-4">
+        <a href="{{ path('app_profile') }}" class="text-decoration-none">
+            ← Retour à l'administration
+        </a>
+
+        <section class="admin-page">
+            <h1>Gestion des ingrédients</h1>
+
+            <p>{{ ingredients|length }} ingrédient(s) enregistré(s)</p>
+
+            <form method="post" action="{{ path('app_admin_ingredient_add') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('add_ingredient') }}">
+
+                <div class="mb-3">
+                    <label for="ingredient-name" class="form-label">Nom du nouvel ingrédient</label>
+                    <input
+                        type="text"
+                        id="ingredient-name"
+                        name="name"
+                        class="form-control"
+                        maxlength="100"
+                        placeholder="Ex. : Courgette"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Ajouter l'ingrédient
+                </button>
+            </form>
+
+            <hr>
+
+            <h2>Liste des ingrédients</h2>
+
+            {% if ingredients is empty %}
+                <p>Aucun ingrédient enregistré.</p>
+            {% else %}
+                <ul class="list-group">
+                    {% for ingredient in ingredients %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>{{ ingredient.name }}</span>
+
+                            {% include 'partials/_delete_ingredient_confirmation.html.twig' %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}

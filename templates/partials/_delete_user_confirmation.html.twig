@@ -1,0 +1,39 @@
+<div class="delete-recipe-container">
+    <button
+        type="button"
+        class="btn btn-outline-danger"
+        onclick="document.getElementById('deleteUserConfirmation-{{ user.id }}').hidden = false"
+    >
+        Supprimer
+    </button>
+
+    <div id="deleteUserConfirmation-{{ user.id }}" class="delete-recipe-confirmation" hidden>
+        <p>Supprimer cet utilisateur ?</p>
+        <span>Ses recettes, ses collections et les images associées seront également supprimées.</span>
+
+        <div class="delete-recipe-actions">
+            <button
+                type="button"
+                class="btn-cancel-delete"
+                onclick="this.closest('.delete-recipe-confirmation').hidden = true"
+            >
+                Annuler
+            </button>
+
+            <form
+                method="post"
+                action="{{ path('app_admin_user_delete', {id: user.id}) }}"
+            >
+                <input
+                    type="hidden"
+                    name="_token"
+                    value="{{ csrf_token('delete_user_' ~ user.id) }}"
+                >
+
+                <button type="submit" class="btn-confirm-delete">
+                    Supprimer
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

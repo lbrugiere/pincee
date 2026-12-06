@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des recettes - Administration - Pincée{% endblock %}
+
+{% block body %}
+    <div class="container py-4">
+        <a href="{{ path('app_profile') }}" class="text-decoration-none">
+            ← Retour à l'administration
+        </a>
+
+        <div class="admin-header mt-3">
+            <h1>Gestion des recettes</h1>
+            <p>Consulter et gérer l'ensemble des recettes de Pincée.</p>
+        </div>
+
+        {% if recipes is empty %}
+            <p>Aucune recette n'a été créée pour le moment.</p>
+        {% else %}
+            <div class="admin-recipes-list">
+                {% for recipe in recipes %}
+                    <article class="admin-recipe-item">
+
+                        {% if recipe.image %}
+                            <img
+                                src="{{ asset('uploads/recipes/' ~ recipe.image) }}"
+                                alt="{{ recipe.title }}"
+                                class="admin-recipe-image"
+                            >
+                        {% endif %}
+
+                        <div class="admin-recipe-content">
+                            <div class="admin-recipe-heading">
+                                <h2>{{ recipe.title }}</h2>
+
+                                {% if recipe.visibility.value == 'private' %}
+                                    <span class="carnet-visibility carnet-visibility-private">
+                                        Privée
+                                    </span>
+                                {% else %}
+                                    <span class="carnet-visibility carnet-visibility-public">
+                                        Publique
+                                    </span>
+                                {% endif %}
+                            </div>
+
+                            <p>Auteur : {{ recipe.author.username }}</p>
+                            <p>Catégorie : {{ recipe.category.name }}</p>
+
+                            {% if recipe.isHidden %}
+                                <p class="text-danger">Recette masquée</p>
+                            {% endif %}
+
+                            {% include 'partials/_delete_recipe_confirmation.html.twig' with {
+                                recipe: recipe,
+                                delete_route: 'app_admin_recipe_delete'
+                            } %}
+                        </div>
+
+                    </article>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
