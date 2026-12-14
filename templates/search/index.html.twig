@@ -55,12 +55,12 @@
                         Aucune recette ne correspond à votre sélection pour le moment.
                     </p>
                 {% else %}
-                    <div class="row g-4 mt-1">
+                    <div class="row g-4 mt-1 recipe-grid">
                         {% for result in recipes %}
                             {% set recipe = result.recipe %}
 
                             <div class="col-md-6 col-lg-4">
-                                <div class="card h-100">
+                                <div class="card">
                                     <div class="card-body pb-2">
                                         <p class="mb-1">
                                             <strong>{{ result.matched }}</strong>

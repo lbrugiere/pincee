@@ -4,7 +4,7 @@
 {% block title %}Ajouter une recette - Pincée{% endblock %}
 
 {% block body %}
-    <div class="container py-4">
+    <div class="container py-4 form-page">
         <h1>Ajouter une recette</h1>
         <p>Partagez une nouvelle recette avec votre carnet.</p>
 
@@ -18,7 +18,7 @@
             {{ form_row(form.servings) }}
             {{ form_row(form.category) }}
             {{ form_row(form.visibility) }}
-            <small class="form-text text-muted">
+            <small class="form-text text-muted form-help">
                 Une recette privée n'est visible que par vous.
             </small>
 
@@ -26,7 +26,7 @@
 
             <h2>Ingrédients</h2>
                 <div
-                    class="row g-3"
+                    class="form-block"
                     data-controller="ingredient-collection"
                     data-ingredient-create-url="{{ path('app_ingredient_create') }}"
                     data-ingredient-csrf-token="{{ csrf_token('create_ingredient') }}"
@@ -35,7 +35,7 @@
 
                 <button
                     type="button"
-                    class="btn btn-outline-primary mt-3"
+                    class="btn btn-outline-primary"
                     data-action="ingredient-collection#add"
                 >
                     + Ajouter un ingrédient
@@ -45,21 +45,21 @@
             <h2>Préparation</h2>
 
             <div
-                class="row g-3"
+                class="form-block"
                 data-controller="recipe-steps"
             >
                 {{ form_widget(form.steps) }}
 
                 <button
                     type="button"
-                    class="btn btn-outline-primary mt-3"
+                    class="btn btn-outline-primary"
                     data-action="recipe-steps#add"
                 >
                     + Ajouter une étape
                 </button>
             </div>
 
-            <button type="submit" class="btn btn-primary">
+            <button type="submit" class="btn btn-primary form-submit">
                 Enregistrer la recette
             </button>
 

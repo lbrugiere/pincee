@@ -61,9 +61,6 @@ class RecipeIngredientType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => RecipeIngredient::class,
-            'row_attr' => [
-            'class' => 'row g-3 align-items-end',
-            ],
         ]);
     }
 }

@@ -75,21 +75,19 @@
                 </div>
 
             {% endfor %}
+            <div class="recipe-actions">
                 {% if app.user %}
                     {{ include('partials/_add_to_collection_modal.html.twig', {
                         recipe: recipe,
                         collections: collections
                     }) }}
                 {% else %}
-                    <div class="mt-4">
-                        <a href="{{ path('app_login') }}" class="btn btn-outline-primary">
-                            Connectez-vous pour ajouter cette recette à une collection
-                        </a>
-                    </div>
-            {% endif %}
+                    <a href="{{ path('app_login') }}" class="btn btn-outline-primary">
+                        Connectez-vous pour ajouter cette recette à une collection
+                    </a>
+                {% endif %}
 
-            {% if app.user and (app.user == recipe.author or is_granted('ROLE_ADMIN')) %}
-                <div class="mt-4 d-flex gap-2">
+                {% if app.user and (app.user == recipe.author or is_granted('ROLE_ADMIN')) %}
                     <a
                         href="{{ path('app_recipe_edit', {id: recipe.id}) }}"
                         class="btn btn-outline-primary"
@@ -98,8 +96,8 @@
                     </a>
 
                     {{ include('partials/_delete_recipe_confirmation.html.twig', {recipe: recipe}) }}
-                </div>
-            {% endif %}
+                {% endif %}
+            </div>
 
         </article>
     </div>
