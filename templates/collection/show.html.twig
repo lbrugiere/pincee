@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ collection.name }} | Pincée{% endblock %}
+
+{% block body %}
+    <div class="container py-5 carnet-container">
+
+        <div class="carnet-header">
+            <div>
+                <h1>{{ collection.name }}</h1>
+                <p>Retrouvez les recettes de cette collection.</p>
+            </div>
+
+            <a href="{{ path('app_collections') }}" class="btn btn-outline-primary">
+                ← Mes collections
+            </a>
+            {{ include('partials/_delete_collection_confirmation.html.twig', {
+                collection: collection
+            }) }}
+        </div>
+
+        {% if recipes is empty %}
+            <div class="carnet-empty">
+                <h2>Cette collection est encore vide</h2>
+                <p>
+                    Ajoutez-y vos recettes préférées pour les retrouver facilement.
+                </p>
+            </div>
+        {% else %}
+            <div class="carnet-recipes">
+                {% for collectionRecipe in recipes %}
+                    {% set recipe = collectionRecipe.recipe %}
+
+                    <article class="carnet-recipe">
+
+                        {% if recipe.image %}
+                            <img
+                                src="{{ recipe_image(recipe.image) }}"
+                                alt="{{ recipe.title }}"
+                                class="carnet-recipe-image"
+                            >
+                        {% endif %}
+
+                        <div class="carnet-recipe-content">
+                            <div class="carnet-recipe-heading">
+                                <h2>{{ recipe.title }}</h2>
+                            </div>
+
+                            <p class="carnet-recipe-category">
+                                {{ recipe.category.name }}
+                            </p>
+
+                            <p class="carnet-recipe-time">
+                                {{ recipe.prepTime + (recipe.cookTime ?? 0) }} min
+                            </p>
+
+                            <a
+                                href="{{ path('app_recipe_show', {id: recipe.id}) }}"
+                                class="btn btn-outline-primary"
+                            >
+                                Voir la recette
+                            </a>
+
+                            {{ include('partials/_remove_recipe_from_collection_confirmation.html.twig', {
+                                recipe: recipe,
+                                collection: collection
+                            }) }}
+                        </div>
+
+                    </article>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+    </div>
+{% endblock %}

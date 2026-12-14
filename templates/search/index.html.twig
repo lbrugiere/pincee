@@ -1,0 +1,119 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Que cuisiner ? - Pincée{% endblock %}
+
+{% block body %}
+    <div class="container py-4">
+        <h1>Que cuisiner ?</h1>
+        <p>Sélectionnez les ingrédients que vous avez sous la main pour trouver des recettes.</p>
+
+        <form method="get" action="{{ path('app_search') }}">
+            <div class="mb-3" data-controller="ingredient-search">
+                <label for="ingredients" class="form-label">
+                    Mes ingrédients
+                </label>
+
+                <select
+                    id="ingredients"
+                    name="ingredients[]"
+                    multiple
+                    data-ingredient-search-target="select"
+                >
+                    {% for ingredient in ingredients %}
+                        <option
+                            value="{{ ingredient.id }}"
+                            {% if ingredient.id in selectedIngredientIds %}selected{% endif %}
+                        >
+                            {{ ingredient.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <div class="selected-ingredients-container">
+                    <p class="selected-ingredients-label">
+                        Ingrédients sélectionnés
+                    </p>
+
+                    <div
+                        class="selected-ingredients"
+                        data-ingredient-search-target="selected"
+                    ></div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Trouver des recettes
+            </button>
+        </form>
+
+        {% if selectedIngredientIds is not empty %}
+            <section class="mt-5">
+                <h2>Les recettes que vous pouvez cuisiner</h2>
+
+                {% if recipes is empty %}
+                    <p class="mt-3">
+                        Aucune recette ne correspond à votre sélection pour le moment.
+                    </p>
+                {% else %}
+                    <div class="row g-4 mt-1 recipe-grid">
+                        {% for result in recipes %}
+                            {% set recipe = result.recipe %}
+
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card">
+                                    <div class="card-body pb-2">
+                                        <p class="mb-1">
+                                            <strong>{{ result.matched }}</strong>
+                                            ingrédient(s) que vous avez
+                                        </p>
+
+                                        <p class="text-muted mb-0">
+                                            <strong>{{ result.missing }}</strong>
+                                            ingrédient(s) à ajouter
+                                        </p>
+                                    </div>
+
+                                    {% if recipe.image %}
+                                        <img
+                                            src="{{ recipe_image(recipe.image) }}"
+                                            class="card-img-top"
+                                            alt="{{ recipe.title }}"
+                                        >
+                                    {% endif %}
+
+                                    <div class="card-body">
+                                        <h2 class="card-title">
+                                            {{ recipe.title }}
+                                        </h2>
+
+                                        <p class="card-text">
+                                            {{ recipe.description }}
+                                        </p>
+
+                                        <p class="text-muted">
+                                            {{ recipe.prepTime }} min de préparation
+                                            {% if recipe.cookTime %}
+                                                · {{ recipe.cookTime }} min de cuisson
+                                            {% endif %}
+                                        </p>
+
+                                        <p class="text-muted">
+                                            Par {{ recipe.author.username }}
+                                        </p>
+
+                                        <a
+                                            href="{{ path('app_recipe_show', {id: recipe.id}) }}"
+                                            class="btn btn-primary"
+                                        >
+                                            Voir la recette
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </section>
+        {% endif %}
+    </div>
+{% endblock %}

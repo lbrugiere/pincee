@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration - Pincée{% endblock %}
+
+{% block body %}
+    <div class="container py-4">
+        <h1>Administration</h1>
+        <p>Bienvenue dans l'espace d'administration de Pincée.</p>
+
+        <section class="admin-section">
+            <h2>Gestion des recettes</h2>
+            <p>Consulter et gérer l'ensemble des recettes publiées sur Pincée.</p>
+            <a href="{{ path('app_admin_recipes') }}" class="btn btn-primary">
+                Gérer les recettes
+            </a>
+        </section>
+
+        <section class="admin-section">
+            <h2>Gestion des catégories</h2>
+            <p>Ajouter, modifier et organiser les catégories de recettes.</p>
+            <a href="{{ path('app_admin_categories') }}" class="btn btn-primary">
+                Gérer les catégories
+            </a>
+        </section>
+
+        <section class="admin-section">
+            <h2>Gestion des ingrédients</h2>
+            <p>Consulter et gérer les ingrédients proposés sur Pincée.</p>
+            <a href="{{ path('app_admin_ingredients') }}" class="btn btn-primary">
+                Gérer les ingrédients
+            </a>
+        </section>
+
+        <section class="admin-section">
+            <h2>Gestion des utilisateurs</h2>
+            <p>Consulter et gérer les comptes des membres de Pincée.</p>
+            <a href="{{ path('app_admin_users') }}" class="btn btn-primary">
+                Gérer les utilisateurs
+            </a>
+        </section>
+    </div>
+{% endblock %}

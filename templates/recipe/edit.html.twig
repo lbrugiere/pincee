@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier une recette - Pincée{% endblock %}
+
+{% block body %}
+    <div class="container py-4 form-page">
+        <h1>Modifier ma recette</h1>
+        <p>Apportez des modifications à votre recette.</p>
+
+        {{ form_start(form) }}
+
+            {{ form_row(form.title) }}
+            {{ form_row(form.description) }}
+            {{ form_row(form.prepTime) }}
+            {{ form_row(form.cookTime) }}
+            {{ form_row(form.servings) }}
+            {{ form_row(form.category) }}
+            {{ form_row(form.visibility) }}
+
+            <small class="form-text text-muted form-help">
+                Une recette privée n'est visible que par vous.
+            </small>
+
+            {% if recipe.image %}
+                <div class="mb-3">
+                    <p>Photo actuelle :</p>
+                    <img
+                        src="{{ recipe_image(recipe.image) }}"
+                        alt="{{ recipe.title }}"
+                        style="max-width: 250px; height: auto;"
+                    >
+                </div>
+            {% endif %}
+
+            {{ form_row(form.image) }}
+
+            <small class="form-text text-muted form-help">
+                Si vous ne choisissez pas de nouvelle photo, la photo actuelle sera conservée.
+            </small>
+
+            <h2>Ingrédients</h2>
+                <div
+                    class="form-block"
+                    data-controller="ingredient-collection"
+                    data-ingredient-create-url="{{ path('app_ingredient_create') }}"
+                    data-ingredient-csrf-token="{{ csrf_token('create_ingredient') }}"
+                >
+                {{ form_widget(form.recipeIngredients) }}
+
+                <button
+                    type="button"
+                    class="btn btn-outline-primary"
+                    data-action="ingredient-collection#add"
+                >
+                    + Ajouter un ingrédient
+                </button>
+            </div>
+
+            <h2>Préparation</h2>
+
+            <div
+                class="form-block"
+                data-controller="recipe-steps"
+            >
+                {{ form_widget(form.steps) }}
+
+                <button
+                    type="button"
+                    class="btn btn-outline-primary"
+                    data-action="recipe-steps#add"
+                >
+                    + Ajouter une étape
+                </button>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit">
+                Enregistrer les modifications
+            </button>
+
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

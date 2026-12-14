@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ recipe.title }} - Pincée{% endblock %}
+
+{% block body %}
+    <div class="container py-4">
+
+        <a href="{{ path('app_discover') }}" class="btn btn-link mb-3">
+            ← Retour aux recettes
+        </a>
+
+        <article>
+            {% if recipe.image %}
+                <img
+                    src="{{ recipe_image(recipe.image) }}"
+                    alt="{{ recipe.title }}"
+                    class="img-fluid rounded mb-4"
+                >
+            {% endif %}
+
+            <h1>{{ recipe.title }}</h1>
+
+            <p class="text-muted">
+                Par {{ recipe.author.username }}
+                · {{ recipe.category.name }}
+            </p>
+
+            <p>{{ recipe.description }}</p>
+
+            <div class="row g-3 my-4">
+                <div class="col-4">
+                    <strong>Préparation</strong>
+                    <p>{{ recipe.prepTime }} min</p>
+                </div>
+
+                <div class="col-4">
+                    <strong>Cuisson</strong>
+                    <p>
+                        {{ recipe.cookTime is not null ? recipe.cookTime ~ ' min' : 'Non renseignée' }}
+                    </p>
+                </div>
+
+                <div class="col-4">
+                    <strong>Portions</strong>
+                    <p>
+                        {{ recipe.servings is not null ? recipe.servings : 'Non renseigné' }}
+                    </p>
+                </div>
+            </div>
+
+            <h2>Ingrédients</h2>
+
+            <ul>
+                {% for recipeIngredient in recipe.recipeIngredients %}
+                    <li>
+                        {% if recipeIngredient.quantity %}
+                            {{ recipeIngredient.quantity|number_format(2, '.', '')|trim('0', 'right')|trim('.', 'right') }}
+                        {% endif %}
+
+                        {% if recipeIngredient.unit %}
+                            {{ recipeIngredient.unit.value }}
+                        {% endif %}
+
+                        {{ recipeIngredient.ingredient.name }}
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <h2>Préparation</h2>
+
+            {% for step in recipe.steps %}
+                <div class="mb-3">
+                    <h3>Étape {{ step.position }}</h3>
+                    <p>{{ step.content }}</p>
+                </div>
+
+            {% endfor %}
+            <div class="recipe-actions">
+                {% if app.user %}
+                    {{ include('partials/_add_to_collection_modal.html.twig', {
+                        recipe: recipe,
+                        collections: collections
+                    }) }}
+                {% else %}
+                    <a href="{{ path('app_login') }}" class="btn btn-outline-primary">
+                        Connectez-vous pour ajouter cette recette à une collection
+                    </a>
+                {% endif %}
+
+                {% if app.user and (app.user == recipe.author or is_granted('ROLE_ADMIN')) %}
+                    <a
+                        href="{{ path('app_recipe_edit', {id: recipe.id}) }}"
+                        class="btn btn-outline-primary"
+                    >
+                        Modifier
+                    </a>
+
+                    {{ include('partials/_delete_recipe_confirmation.html.twig', {recipe: recipe}) }}
+                {% endif %}
+            </div>
+
+        </article>
+    </div>
+{% endblock %}

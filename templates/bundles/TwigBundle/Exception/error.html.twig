@@ -1,0 +1,46 @@
+{% set messages = {
+    403: {
+        title: 'Accès interdit',
+        message: 'Cette page ne t’est pas accessible. Il semblerait que tu n’aies pas les bons droits.'
+    },
+    404: {
+        title: 'Oups, cette page est introuvable !',
+        message: 'Cette recette semble s’être échappée de notre carnet.'
+    },
+    500: {
+        title: 'Un petit problème en cuisine...',
+        message: 'Une erreur inattendue est survenue. Nous allons remettre les choses en ordre.'
+    }
+} %}
+
+{% set error = messages[status_code] ?? {
+    title: 'Oups, une erreur est survenue !',
+    message: 'Une erreur inattendue nous empêche d’afficher cette page.'
+} %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ status_code }} - {{ error.title }} | Pincée</title>
+    {{ importmap('app') }}
+</head>
+<body>
+    <main class="error-page">
+        <div class="error-content">
+            <svg class="error-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 9-5 15-13 15M5 19c2-4 5-7 9-9"/></svg>
+
+            <p class="error-code">{{ status_code }}</p>
+
+            <h1>{{ error.title }}</h1>
+
+            <p class="error-message">{{ error.message }}</p>
+
+            <a href="{{ path('app_discover') }}" class="btn btn-primary">
+                Retour à la découverte
+            </a>
+        </div>
+    </main>
+</body>
+</html>

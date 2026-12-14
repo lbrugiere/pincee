@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Découvrir les recettes - Pincée{% endblock %}
+
+{% block body %}
+    <section class="discover-hero">
+        <div class="discover-hero-content">
+            <h1>Pincée</h1>
+            <p>Une pincée de tout, une recette pour chaque jour.</p>
+        </div>
+    </section>
+    <div class="container py-4">
+        <h1>Découvrir les recettes</h1>
+        <p>Retrouvez toutes les recettes partagées avec la communauté.</p>
+
+        {% include 'partials/_category_filter.html.twig' %}
+
+        {% if recipes is empty %}
+            <p>Aucune recette publique pour le moment.</p>
+        {% else %}
+            <div class="row g-4 recipe-grid">
+                {% for recipe in recipes %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card">
+                            {% if recipe.image %}
+                                <img
+                                    src="{{ recipe_image(recipe.image) }}"
+                                    class="card-img-top"
+                                    alt="{{ recipe.title }}"
+                                >
+                            {% endif %}
+
+                            <div class="card-body">
+                                <h2 class="card-title">{{ recipe.title }}</h2>
+                                <p class="card-text">{{ recipe.description }}</p>
+
+                                <p class="text-muted">
+                                    {{ recipe.prepTime }} min de préparation
+                                    {% if recipe.cookTime %}
+                                        · {{ recipe.cookTime }} min de cuisson
+                                    {% endif %}
+                                </p>
+
+                                <p class="text-muted">
+                                    Par {{ recipe.author.username }}
+                                </p>
+
+                                <a
+                                    href="{{ path('app_recipe_show', {id: recipe.id}) }}"
+                                    class="btn btn-primary"
+                                >
+                                    Voir la recette
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

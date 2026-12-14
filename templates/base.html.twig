@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%234F6B4F'/><text x='16' y='23' font-family='serif' font-size='21' text-anchor='middle' fill='%23FAF6EF'>P</text></svg>">
         {% block stylesheets %}
         {% endblock %}
 
@@ -19,6 +20,52 @@
         {% endif %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+        {% if app.request.attributes.get('_route') not in ['app_login', 'app_register'] %}
+            <header class="container site-header py-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <a href="{{ path('app_discover') }}" class="text-decoration-none">
+                        <span class="logo">Pincée</span>
+                    </a>
+
+                    <nav class="main-nav" aria-label="Navigation principale">
+                        <a href="{{ path('app_discover') }}" class="main-nav-item {{ app.request.attributes.get('_route') == 'app_discover' ? 'active' : '' }}">
+                            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+                            <span>Découvrir</span>
+                        </a>
+                        <a href="{{ path('app_carnet') }}" class="main-nav-item {{ app.request.attributes.get('_route') == 'app_carnet' ? 'active' : '' }}">
+                            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M4 19a2 2 0 0 1 2-2h13M9 7h6"/></svg>
+                            <span>Carnet</span>
+                        </a>
+                        <a href="{{ path('app_search') }}" class="main-nav-item {{ app.request.attributes.get('_route') == 'app_search' ? 'active' : '' }}">
+                            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM3 11h18M9 4v3M12 3v4M15 4v3"/></svg>
+                            <span>Cuisiner</span>
+                        </a>
+                        <a href="{{ path('app_collections') }}" class="main-nav-item {{ app.request.attributes.get('_route') == 'app_collections' ? 'active' : '' }}">
+                            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+                            <span>Collections</span>
+                        </a>
+                        <a href="{{ path('app_profile') }}" class="main-nav-item {{ app.request.attributes.get('_route') == 'app_profile' ? 'active' : '' }}">
+                            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                            <span>Profil</span>
+                        </a>
+                    </nav>
+
+                    {% if app.user %}
+                        <a href="{{ path('app_logout') }}" class="header-link">
+                            Déconnexion
+                        </a>
+                    {% else %}
+                        <a href="{{ path('app_login') }}" class="header-link">
+                            Connexion
+                        </a>
+                    {% endif %}
+                </div>
+            </header>
+        {% endif %}
+        <main>
+            {% include 'partials/_flash_messages.html.twig' %}
+
+            {% block body %}{% endblock %}
+        </main>
     </body>
 </html>

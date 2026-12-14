@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes collections - Pincée{% endblock %}
+
+{% block body %}
+    <div class="container py-4">
+
+        <div class="page-header mb-4">
+            <h1>Mes collections</h1>
+
+            <a href="{{ path('app_collection_new') }}" class="btn btn-primary">
+                + Créer une collection
+            </a>
+        </div>
+
+        {% if collections is empty %}
+            <div class="text-center py-5">
+                <h2>Pas encore de collection</h2>
+                <p>Créez votre première collection pour retrouver facilement vos recettes préférées.</p>
+
+                <a href="{{ path('app_collection_new') }}" class="btn btn-primary">
+                    Créer ma première collection
+                </a>
+            </div>
+        {% else %}
+            <div class="row g-3">
+                {% for collection in collections %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h2 class="h5">
+                                    <a
+                                        href="{{ path('app_collection_show', {id: collection.id}) }}"
+                                        class="text-decoration-none"
+                                    >
+                                        {{ collection.name }}
+                                    </a>
+                                </h2>
+
+                                <p class="text-muted mb-0">
+                                    {{ collection.collectionRecipes|length }}
+                                    recette(s)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+    </div>
+{% endblock %}

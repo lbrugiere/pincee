@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer une collection - Pincée{% endblock %}
+
+{% block body %}
+    <div class="container py-4 form-page">
+        <a href="{{ path('app_collections') }}" class="btn btn-link mb-3">
+            ← Retour aux collections
+        </a>
+
+        <h1>Créer une collection</h1>
+
+        {{ form_start(form) }}
+            {{ form_row(form.name) }}
+
+            <button type="submit" class="btn btn-primary">
+                Créer
+            </button>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

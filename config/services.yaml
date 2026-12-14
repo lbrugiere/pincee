@@ -7,6 +7,7 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    recipes_directory: '%kernel.project_dir%/public/uploads/recipes'
 
 services:
     # default configuration for services in *this* file
@@ -18,6 +19,22 @@ services:
     # this creates a service per class whose id is the fully-qualified class name
     App\:
         resource: '../src/'
+    App\Service\RecipeImageManager:
+        arguments:
+            $recipesDirectory: '%recipes_directory%'
+
+    App\Service\CloudinaryClient:
+        arguments:
+            $cloudinaryUrl: '%env(CLOUDINARY_URL)%'
+
+    App\Interface\RecipeManagerInterface:
+        alias: App\Service\RecipeManager
+    
+    App\Interface\UserManagerInterface:
+        alias: App\Service\UserManager
+    
+    App\Interface\CategoryManagerInterface:
+        alias: App\Service\CategoryManager
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
