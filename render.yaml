@@ -1,0 +1,23 @@
+# Blueprint Render : décrit le service web de Pincée.
+# La base PostgreSQL est hébergée chez Neon, les photos chez Cloudinary.
+services:
+  - type: web
+    name: pincee
+    runtime: docker
+    dockerfilePath: ./Dockerfile.prod
+    plan: free
+    region: frankfurt
+    healthCheckPath: /
+    # Le déploiement est déclenché par GitHub Actions, une fois les tests passés
+    autoDeploy: false
+    envVars:
+      - key: APP_ENV
+        value: prod
+      - key: APP_SECRET
+        generateValue: true
+      - key: TRUSTED_PROXIES
+        value: REMOTE_ADDR
+      - key: DATABASE_URL
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false

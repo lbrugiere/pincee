@@ -10,7 +10,8 @@ class RecipeImageManager
 {
     public function __construct(
         private readonly string $recipesDirectory,
-        private readonly ValidatorInterface $validator
+        private readonly ValidatorInterface $validator,
+        private readonly CloudinaryClient $cloudinary
     ) {
     }
 
@@ -33,6 +34,11 @@ class RecipeImageManager
             throw new \InvalidArgumentException($errors[0]->getMessage());
         }
 
+        // Production : le disque est éphémère, l'image est envoyée chez Cloudinary
+        if ($this->cloudinary->isConfigured()) {
+            return $this->cloudinary->upload($imageFile->getPathname(), 'pincee/recipes');
+        }
+
         $newFilename = bin2hex(random_bytes(16)) . '.' . $imageFile->guessExtension();
 
         $imageFile->move($this->recipesDirectory, $newFilename);
@@ -43,6 +49,15 @@ class RecipeImageManager
     public function delete(?string $filename): void
     {
         if ($filename === null || $filename === '') {
+            return;
+        }
+
+        // Image hébergée chez Cloudinary
+        if (str_starts_with($filename, 'https://')) {
+            if ($this->cloudinary->isConfigured()) {
+                $this->cloudinary->deleteByUrl($filename);
+            }
+
             return;
         }
 

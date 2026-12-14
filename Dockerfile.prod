@@ -1,0 +1,40 @@
+# Image de production : FrankenPHP (serveur web Caddy + PHP 8.4 dans un seul conteneur)
+FROM dunglas/frankenphp:1-php8.4
+
+RUN install-php-extensions intl zip pdo_pgsql opcache
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+ENV APP_ENV=prod \
+    APP_DEBUG=0 \
+    COMPOSER_ALLOW_SUPERUSER=1
+
+WORKDIR /app
+
+# Configuration PHP de production
+RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+COPY docker/php/uploads.ini $PHP_INI_DIR/conf.d/uploads.ini
+COPY docker/prod/php-prod.ini $PHP_INI_DIR/conf.d/zz-prod.ini
+
+# Dépendances PHP (couche mise en cache tant que composer.lock ne change pas)
+COPY composer.json composer.lock symfony.lock ./
+RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction
+
+# Code de l'application
+COPY . .
+
+# Valeurs factices : uniquement pour que Symfony puisse compiler le cache pendant la construction.
+# Les vraies valeurs sont fournies par l'hébergeur au démarrage.
+RUN composer dump-autoload --no-dev --classmap-authoritative \
+    && APP_SECRET=build DATABASE_URL="postgresql://u:p@localhost/db?serverVersion=16" \
+       php bin/console importmap:install \
+    && APP_SECRET=build DATABASE_URL="postgresql://u:p@localhost/db?serverVersion=16" \
+       php bin/console asset-map:compile \
+    && APP_SECRET=build DATABASE_URL="postgresql://u:p@localhost/db?serverVersion=16" \
+       php bin/console cache:warmup \
+    && mkdir -p var/cache var/log public/uploads/recipes
+
+COPY docker/prod/entrypoint.sh /usr/local/bin/pincee-entrypoint
+RUN chmod +x /usr/local/bin/pincee-entrypoint
+
+ENTRYPOINT ["pincee-entrypoint"]

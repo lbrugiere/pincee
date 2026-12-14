@@ -35,7 +35,7 @@
 
                         {% if recipe.image %}
                             <img
-                                src="{{ asset('uploads/recipes/' ~ recipe.image) }}"
+                                src="{{ recipe_image(recipe.image) }}"
                                 alt="{{ recipe.title }}"
                                 class="carnet-recipe-image"
                             >
