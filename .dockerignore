@@ -1,0 +1,16 @@
+.git
+.github
+.env.local
+.env.*.local
+.DS_Store
+/vendor/
+/var/
+/public/assets/
+/assets/vendor/
+/public/uploads/recipes/*
+/tests/
+/docker/nginx/
+compose*.yaml
+Dockerfile
+*.patch
+*.zip

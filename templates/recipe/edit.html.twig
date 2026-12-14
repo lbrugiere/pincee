@@ -25,7 +25,7 @@
                 <div class="mb-3">
                     <p>Photo actuelle :</p>
                     <img
-                        src="{{ asset('uploads/recipes/' ~ recipe.image) }}"
+                        src="{{ recipe_image(recipe.image) }}"
                         alt="{{ recipe.title }}"
                         style="max-width: 250px; height: auto;"
                     >

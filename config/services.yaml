@@ -23,6 +23,10 @@ services:
         arguments:
             $recipesDirectory: '%recipes_directory%'
 
+    App\Service\CloudinaryClient:
+        arguments:
+            $cloudinaryUrl: '%env(CLOUDINARY_URL)%'
+
     App\Interface\RecipeManagerInterface:
         alias: App\Service\RecipeManager
     
