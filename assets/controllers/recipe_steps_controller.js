@@ -6,7 +6,8 @@ export default class extends Controller {
         this.prototype = this.collection.dataset.prototype;
         this.index = this.collection.children.length;
 
-        this.collection.querySelectorAll('.recipe-step-row').forEach((row) => {
+        Array.from(this.collection.children).forEach((row) => {
+            row.classList.add('recipe-step-row');
             this.addRemoveButton(row);
         });
     }
