@@ -14,7 +14,10 @@
             {{ form_row(registrationForm.username) }}
             {{ form_row(registrationForm.email) }}
             {{ form_row(registrationForm.plainPassword) }}
-            {{ form_row(registrationForm.agreeTerms) }}
+            {{ form_row(registrationForm.agreeTerms, {
+                label: 'J’accepte la <a href="' ~ path('app_privacy') ~ '" target="_blank" rel="noopener">politique de confidentialité</a>.',
+                label_html: true
+            }) }}
 
             <button type="submit" class="btn btn-primary">
                 Créer mon compte

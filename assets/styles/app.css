@@ -849,3 +849,9 @@ h1, h2, h3, p, .carnet-recipe-content { overflow-wrap: anywhere; }
 
 /* Cartes recettes : chacune garde sa hauteur */
 .recipe-grid { align-items: flex-start; }
+
+/* Page Politique de confidentialité */
+.legal-page a { color: var(--color-green); }
+.legal-page h2 { font-size: 1.25rem; }
+.legal-page ul { padding-left: 1.25rem; }
+.legal-page li { margin-bottom: .5rem; }
