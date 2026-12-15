@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Politique de confidentialité | Pincée{% endblock %}
+
+{% block body %}
+    {# Adresse à laquelle les utilisateurs peuvent exercer leurs droits : à remplacer par la vôtre. #}
+    {% set contact_email = 'brugierelea@gmail.com' %}
+
+    <div class="container py-4 form-page legal-page">
+        <h1>Politique de confidentialité</h1>
+        <p class="text-muted">Dernière mise à jour : décembre 2026</p>
+
+        <p>
+            Cette page explique quelles données Pincée collecte, pourquoi, où elles sont hébergées
+            et comment vous pouvez exercer vos droits, conformément au Règlement général sur la
+            protection des données (RGPD).
+        </p>
+
+        <h2>Responsable du traitement</h2>
+        <p>
+            Pincée est un projet réalisé par Léa Brugière dans le cadre de la formation
+            « Concepteur développeur d’applications ». Pour toute question sur vos données,
+            vous pouvez écrire à <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.
+        </p>
+
+        <h2>Données collectées</h2>
+        <ul>
+            <li><strong>Votre compte</strong> : pseudo, adresse e-mail et mot de passe. Le mot de passe est enregistré haché : il n’est jamais stocké ni lisible en clair.</li>
+            <li><strong>Des dates</strong> : date d’inscription et date à laquelle vous avez accepté cette politique.</li>
+            <li><strong>Vos contenus</strong> : les recettes que vous publiez (ingrédients, étapes, photos) et vos collections.</li>
+        </ul>
+        <p>Pincée ne collecte aucune donnée bancaire ni de localisation.</p>
+
+        <h2>Pourquoi ces données sont utilisées</h2>
+        <p>
+            Elles servent uniquement à faire fonctionner le service que vous demandez : créer et
+            sécuriser votre compte, enregistrer vos recettes et vos collections, et afficher les
+            recettes que vous choisissez de rendre publiques. Le traitement repose sur l’exécution
+            de ce service (article 6.1.b du RGPD). Vos données ne sont ni vendues, ni utilisées à
+            des fins publicitaires.
+        </p>
+
+        <h2>Qui peut voir vos données</h2>
+        <ul>
+            <li>Une recette <strong>publique</strong> est visible par tous les visiteurs, avec votre pseudo.</li>
+            <li>Une recette <strong>privée</strong> n’est visible que par vous.</li>
+            <li>Votre adresse e-mail n’est jamais affichée aux autres utilisateurs.</li>
+            <li>L’administrateur du site peut consulter les contenus pour assurer la modération.</li>
+        </ul>
+
+        <h2>Où sont hébergées vos données</h2>
+        <ul>
+            <li><strong>Render</strong> héberge l’application (Francfort, Allemagne).</li>
+            <li><strong>Neon</strong> héberge la base de données (Londres, Royaume-Uni, pays reconnu par l’Union européenne comme offrant une protection adéquate).</li>
+            <li><strong>Cloudinary</strong> stocke les photos des recettes (États-Unis). Ce transfert est encadré par le Data Privacy Framework UE–États-Unis, auquel Cloudinary adhère.</li>
+        </ul>
+
+        <h2>Cookies</h2>
+        <p>
+            Pincée utilise un seul cookie, indispensable au fonctionnement du site : le cookie de
+            session, qui vous garde connecté(e) et protège les formulaires. Aucun cookie publicitaire
+            ni de mesure d’audience n’est déposé.
+        </p>
+
+        <h2>Durée de conservation</h2>
+        <p>
+            Vos données sont conservées tant que votre compte existe. Lorsque vous supprimez votre
+            compte, votre compte, vos recettes, vos collections et vos photos sont supprimés.
+        </p>
+
+        <h2>Sécurité</h2>
+        <p>
+            Le site est accessible uniquement en HTTPS, les mots de passe sont hachés et les
+            formulaires sont protégés contre les requêtes falsifiées (jetons CSRF).
+        </p>
+
+        <h2>Vos droits</h2>
+        <p>
+            Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation,
+            d’opposition et de portabilité sur vos données.
+        </p>
+        <ul>
+            <li>Vous pouvez consulter vos informations et supprimer vous-même votre compte depuis la page « Mon profil ».</li>
+            <li>Pour toute autre demande, écrivez à <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.</li>
+            <li>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>).</li>
+        </ul>
+    </div>
+{% endblock %}
